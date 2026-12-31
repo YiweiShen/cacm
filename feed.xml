@@ -12,7 +12,7 @@
 	<atom:link href="https://cacm.acm.org/issue/latest/feed" rel="self" type="application/rss+xml" />
 	<link>https://cacm.acm.org/issue/january-2027/</link>
 	<description></description>
-	<lastBuildDate>Wed, 30 Dec 2026 14:49:52 +0000</lastBuildDate>
+	<lastBuildDate>Wed, 30 Dec 2026 22:07:53 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,548 @@
 	<height>32</height>
 </image> 
 <site xmlns="com-wordpress:feed-additions:1">212686646</site>	<item>
+		<title>How Hungry is AI? Benchmarking Energy, Water, and Carbon Footprint of LLM Inference</title>
+		<link>https://cacm.acm.org/research/how-hungry-is-ai-benchmarking-energy-water-and-carbon-footprint-of-llm-inference/</link>
+					<comments>https://cacm.acm.org/research/how-hungry-is-ai-benchmarking-energy-water-and-carbon-footprint-of-llm-inference/#respond</comments>
+		
+		<dc:creator><![CDATA[Nidhal Jegham, Marwan Abdelatti, Chan Young Koh, Lassad Elmoubarki, and Abdeltawab Hendawi]]></dc:creator>
+		<pubDate>Wed, 30 Dec 2026 22:04:57 +0000</pubDate>
+				<category><![CDATA[Architecture and Hardware]]></category>
+		<category><![CDATA[Society]]></category>
+		<guid isPermaLink="false">https://cacm.acm.org/?post_type=digital-library&#038;p=817644</guid>
+
+					<description><![CDATA[<p>An infrastructure-aware framework can benchmark the environmental footprint of LLM inference to estimate energy, water, and carbon costs under real-world conditions.</p>]]></description>
+										<content:encoded><![CDATA[<article>
+<div class="body" lang="en">
+<section id="sec1" class="sec">
+<p id="p-1">Large language models (LLMs) have moved beyond research labs and are now embedded in search engines, virtual assistants, educational platforms, and enterprise tools.<a class="reference-link xref xref-bibr" href="#B29" data-jats-ref-type="bibr" data-jats-rid="B29"><sup>29</sup></a> Models such as GPT-4o and Claude-3.7 Sonnet represent state-of-the-art systems, while open source alternatives such as Llama-3 and DeepSeek-V3 reflect growing accessibility and experimentation. The emergence of reasoning models, including DeepSeek-R1, o1, and o3-mini, marks a shift toward multistep logic and chain-of-thought reasoning.</p>
+<p id="p-2">However, these advances carry growing environmental costs. Training GPT-3, for instance, consumed 1,287MWh of electricity, emitted over 550tCO<sub>2</sub>e,<a class="reference-link xref xref-bibr" href="#B28" data-jats-ref-type="bibr" data-jats-rid="B28"><sup>28</sup></a> and required more than 700kL of cooling water,<a class="reference-link xref xref-bibr" href="#B15" data-jats-ref-type="bibr" data-jats-rid="B15"><sup>15</sup></a> enough to fill two-thirds of an Olympic pool. While training has received most of the attention, inference now dominates lifecycle impact, accounting for up to 90% of total energy use.<a class="reference-link xref xref-bibr" href="#B8" data-jats-ref-type="bibr" data-jats-rid="B8"><sup>8</sup></a> Unlike training, inference occurs continuously and at massive scale.</p>
+<div class="article-key-insights">
+<h2>Key Insights</h2>
+<ul class="list" data-jats-list-type="bullet">
+<li class="list-item">
+<p id="p-3">The most energy-intensive AI models consume over 65 times more electricity per query than the most efficient ones, and infrastructural choices, not just model design, drive much of this gap.</p>
+</li>
+<li class="list-item">
+<p id="p-4">Scaled to real-world usage, even efficient models aggregate into electricity, water, and carbon footprints comparable to tens of thousands of U.S. households, underscoring how everyday AI adoption compounds into massive environmental costs.</p>
+</li>
+<li class="list-item">
+<p id="p-5">Evaluating AI sustainability requires benchmarking environmental cost against capability, not in isolation. Smaller, task-specific models and smarter infrastructure choices can deliver comparable performance with dramatically lower environmental impact.</p>
+</li>
+</ul>
+</div>
+<p id="p-6">Despite this shift, no standardized framework exists to quantify inference-phase costs at the prompt level. Most environmental reports aggregate data across entire cloud infrastructures,<a class="reference-link xref xref-bibr" href="#B17" data-jats-ref-type="bibr" data-jats-rid="B17"><sup>17</sup></a> obscuring model-specific impacts and hindering independent validation. This lack of transparency limits both scientific benchmarking and regulatory oversight of AI’s true footprint. To address this gap, we propose an infrastructure-aware framework to quantify the operational environmental footprint of LLM inference at the per-prompt level. Our approach integrates API-based performance metrics with published GPU and system power specifications and applies company- and region-specific environmental multipliers to account for infrastructural overhead. The framework supports both open source and proprietary models and includes statistical inference to estimate underlying hardware configurations. Moreover, to contextualize resource use relative to model capability, we apply cross-efficiency <i>data envelopment analysis</i> (DEA) to assess how effectively each model converts environmental inputs and financial cost into performance. We further develop a dashboard that automatically tracks the environmental footprint of models daily and present a case study estimating GPT-4o’s annual environmental footprint. Together, these contributions establish a scalable foundation for transparent, infrastructure-aware sustainability assessment in AI deployment.</p>
+</section>
+<section id="sec2" class="sec">
+<h2 class="heading">Related Work</h2>
+<p id="p-7">The environmental impact of AI systems has drawn increasing attention, with growing efforts to quantify the energy, carbon, and water costs of training and deploying LLMs. Li et al.<a class="reference-link xref xref-bibr" href="#B15" data-jats-ref-type="bibr" data-jats-rid="B15"><sup>15</sup></a> estimated GPT-3’s training water use at more than 5 million liters, projecting global AI withdrawals could reach 6.6 trillion liters annually by 2027. While their spatiotemporal method was a significant early contribution, it omits carbon emissions and depends on prior energy data, limiting scalability. Similarly, Strubell et al.<a class="reference-link xref xref-bibr" href="#B33" data-jats-ref-type="bibr" data-jats-rid="B33"><sup>33</sup></a> computed BERT and GPT-2 training emissions from GPU, CPU, and DRAM power plus PUE adjustments, but, similar to Llama reports,<a class="reference-link xref xref-bibr" href="#B10" data-jats-ref-type="bibr" data-jats-rid="B10"><sup>10</sup></a> excluded inference and infrastructure overhead.</p>
+<p id="p-8">For inference, Husom et al.<a class="reference-link xref xref-bibr" href="#B12" data-jats-ref-type="bibr" data-jats-rid="B12"><sup>12</sup></a> measured real-time GPU power across prompts but neglected carbon, water, and datacenter factors, focusing on small open source models without a scaling framework. Complementary studies, such as Luccioni et al.<a class="reference-link xref xref-bibr" href="#B16" data-jats-ref-type="bibr" data-jats-rid="B16"><sup>16</sup></a> and CodeCarbon,<a class="reference-link xref xref-bibr" href="#B7" data-jats-ref-type="bibr" data-jats-rid="B7"><sup>7</sup></a> offer cross-model or device-level estimates yet lack water metrics, proprietary coverage, and prompt-level granularity.</p>
+<p id="p-9">Overall, most work targets training or local evaluation, lacks standardized scaling, and omits infrastructure and environmental dimensions. Our framework addresses these gaps by coupling API-based performance data with system power specifications and environmental multipliers to estimate prompt-level environmental footprints in real-world datacenters. We rank models based on their ability to convert environmental and financial costs into performance using DEA. We statistically infer deployment infrastructure and present case studies of GPT-4o’s annual footprint and GPT-5 adaptive model routing, establishing a large-scale, infrastructure-aware benchmark for inference sustainability.</p>
+</section>
+<section id="sec3" class="sec">
+<h2 class="heading">Preliminaries</h2>
+<p id="p-10">To capture infrastructure-level overhead in datacenter operations, we apply three standard environmental multipliers: <i>power usage effectiveness</i> (PUE),<a class="reference-link xref xref-bibr" href="#B34" data-jats-ref-type="bibr" data-jats-rid="B34"><sup>34</sup></a> <i>water usage effectiveness</i> (WUE),<a class="reference-link xref xref-bibr" href="#B34" data-jats-ref-type="bibr" data-jats-rid="B34"><sup>34</sup></a> and <i>carbon intensity factor</i> (CIF).<a class="reference-link xref xref-bibr" href="#B34" data-jats-ref-type="bibr" data-jats-rid="B34"><sup>34</sup></a></p>
+<p id="p-11">PUE accounts for non-computational energy overheads such as cooling, lighting, and power distribution. It is defined as the ratio of total datacenter energy consumption to IT-specific energy use.</p>
+<p id="p-12">WUE captures the water used per kilowatt-hour of energy, encompassing on-site cooling (scope 1), off-site electricity generation (scope 2), and embodied water from hardware manufacturing and transport (scope 3). WUE can be computed based on either water withdrawal (the total volume drawn from natural or municipal sources) or water consumption (the portion of withdrawn water permanently lost, primarily through evaporation). Site-level WUE is liters used per kWh of IT energy only, reflecting water use for computing operations, whereas source-level WUE is liters per kWh of electricity generated, regardless of how it is used.</p>
+<p id="p-13">CIF measures carbon emissions per kilowatt-hour of energy consumed, largely driven by the electricity mix. Emissions are categorized as direct on-site combustion (scope 1), off-site electricity generation (scope 2), and embodied emissions (scope 3).</p>
+<p id="p-14">A detailed set of formal definitions, equations, and processing scripts is provided in Appendix A and on our GitHub.<a class="footnote-link xref xref-fn" href="#fn1" data-jats-ref-type="fn" data-jats-rid="fn1"><sup>a</sup></a></p>
+</section>
+<section id="sec4" class="sec">
+<h2 class="heading">Methodology</h2>
+<p id="p-15">Here we present our novel methodology for estimating the environmental footprint of LLM inference. Our framework integrates model-specific performance metrics with infrastructure-level environmental multipliers to calculate operational energy consumption, water usage, and carbon emissions per query. Additionally, we use cross-efficiency DEA to rank models by their environmental footprint, performance, and pricing. We also develop an interactive dashboard for a more thorough analysis. All data, processing scripts, and derived results are available in our GitHub repository. All of our performance data was collected on October 26, 2025.</p>
+<section id="sec5" class="inline-headings-section">
+<p data-jats-content-type="inline-heading"><strong>Model selection and hardware estimation.</strong>  We analyzed 30 LLMs across OpenAI, Anthropic, Meta, and DeepSeek. <a class="xref xref-table" href="#T1" data-jats-ref-type="table" data-jats-rid="T1">Table 1</a> summarizes each model’s deployment context, including provider, cloud host, hardware type, and specifications, and provider- and region-specific environmental multipliers (PUE, WUE, CIF). All models are usually run on NVIDIA DGX systems using A100, H100, H200, or H800 GPUs.<a class="reference-link xref xref-bibr" href="#B25" data-jats-ref-type="bibr" data-jats-rid="B25"><sup>25</sup></a> U.S.-based providers such as OpenAI and Anthropic have acquired large volumes of H200 and H100 chips,<a class="reference-link xref xref-bibr" href="#B40" data-jats-ref-type="bibr" data-jats-rid="B40"><sup>40</sup></a> making them the most probable choice for recent deployments. DeepSeek, which operates under U.S. export restrictions, uses the H800, NVIDIA’s export-compliant GPU for the Chinese market.<a class="reference-link xref xref-bibr" href="#B21" data-jats-ref-type="bibr" data-jats-rid="B21"><sup>21</sup></a> Both the H200 and H800 retain the same Hopper architecture and peak power draw as the H100, with nearly identical system-level energy characteristics.<a class="reference-link xref xref-bibr" href="#B25" data-jats-ref-type="bibr" data-jats-rid="B25"><sup>25</sup></a> While the H200 achieves greater energy efficiency due to faster memory and higher bandwidth, and the H800 may exhibit reduced performance due to export-related firmware limitations, both maintain the same peak power draw, thermal design profile, and system-level utilization characteristics as the H100.<a class="reference-link xref xref-bibr" href="#B21" data-jats-ref-type="bibr" data-jats-rid="B21"><sup>21</sup></a><sup>,</sup><a class="reference-link xref xref-bibr" href="#B25" data-jats-ref-type="bibr" data-jats-rid="B25"><sup>25</sup></a> These architectural differences affect throughput and latency, resulting in higher or lower energy consumed per token, but do not impact total system power demand under load. We therefore treat H100, H200, and H800 GPUs as equivalent in our power modeling, since our estimates are based on power draw and utilization rather than task-level performance.</p>
+<figure id="T1" class="table-wrap" data-jats-position="float">
+<div class="caption"><span class="caption-label">Table 1. </span> <span class="p">Deployment and infrastructure specifications of models.</span></div>
+<div class="table-container">
+<table class="table table-bordered table-condensed table-hover" data-jats-frame="hsides" data-jats-rules="rows">
+<colgroup>
+<col align="left" valign="top" />
+<col align="center" valign="top" />
+<col align="center" valign="top" />
+<col align="center" valign="top" />
+<col align="center" valign="top" />
+<col align="center" valign="top" />
+<col align="center" valign="top" />
+<col align="center" valign="top" />
+<col align="center" valign="top" /> </colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Model Family</th>
+<th style="text-align: center;">Company</th>
+<th style="text-align: center;">Host</th>
+<th style="text-align: center;">Hardware</th>
+<th style="text-align: center;">Critical Power (kW)</th>
+<th style="text-align: center;">PUE</th>
+<th style="text-align: center;">WUE (on-site, L/kWh)</th>
+<th style="text-align: center;">WUE (off-site, L/kWh)</th>
+<th style="text-align: center;">CIF (kgCO<sub>2</sub>e/kWh)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">
+<p id="p-18">GPT-4.1 Variants (4.1, 4.1 mini, 4.1 nano) o4-mini high</p>
+<p id="p-19">o3 Variants (o3, o3-mini, o3-mini high)</p>
+<p id="p-20">o1 Variants (o1, o1-mini)</p>
+<p id="p-21">GPT-4o</p>
+</td>
+<td style="text-align: center;">OpenAI</td>
+<td style="text-align: center;">Microsoft Azure</td>
+<td style="text-align: center;">DGX H200/H100<a class="reference-link xref xref-bibr" href="#B23" data-jats-ref-type="bibr" data-jats-rid="B23"><sup>23</sup></a></td>
+<td style="text-align: center;">10.20<a class="reference-link xref xref-bibr" href="#B14" data-jats-ref-type="bibr" data-jats-rid="B14"><sup>14</sup></a></td>
+<td style="text-align: center;">1.12<a class="reference-link xref xref-bibr" href="#B36" data-jats-ref-type="bibr" data-jats-rid="B36"><sup>36</sup></a></td>
+<td style="text-align: center;">0.30<a class="reference-link xref xref-bibr" href="#B32" data-jats-ref-type="bibr" data-jats-rid="B32"><sup>32</sup></a></td>
+<td style="text-align: center;">4.35<a class="reference-link xref xref-bibr" href="#B37" data-jats-ref-type="bibr" data-jats-rid="B37"><sup>37</sup></a></td>
+<td style="text-align: center;">0.35<a class="reference-link xref xref-bibr" href="#B18" data-jats-ref-type="bibr" data-jats-rid="B18"><sup>18</sup></a></td>
+</tr>
+<tr>
+<td style="text-align: left;">GPT-4o mini / GPT-4 Turbo / GPT-4</td>
+<td style="text-align: center;">OpenAI</td>
+<td style="text-align: center;">Microsoft Azure</td>
+<td style="text-align: center;">DGX A100<sup>*</sup><a class="reference-link xref xref-bibr" href="#B22" data-jats-ref-type="bibr" data-jats-rid="B22"><sup>22</sup></a></td>
+<td style="text-align: center;">6.50<a class="reference-link xref xref-bibr" href="#B22" data-jats-ref-type="bibr" data-jats-rid="B22"><sup>22</sup></a></td>
+<td style="text-align: center;">1.12</td>
+<td style="text-align: center;">0.30</td>
+<td style="text-align: center;">4.35</td>
+<td style="text-align: center;">0.35</td>
+</tr>
+<tr>
+<td style="text-align: left;">DeepSeek-R1/V3 (DeepSeek)</td>
+<td style="text-align: center;">DeepSeek</td>
+<td style="text-align: center;">DeepSeek</td>
+<td style="text-align: center;">DGX H800<a class="reference-link xref xref-bibr" href="#B21" data-jats-ref-type="bibr" data-jats-rid="B21"><sup>21</sup></a></td>
+<td style="text-align: center;">10.20</td>
+<td style="text-align: center;">1.27<a class="reference-link xref xref-bibr" href="#B38" data-jats-ref-type="bibr" data-jats-rid="B38"><sup>38</sup></a></td>
+<td style="text-align: center;">1.20<a class="reference-link xref xref-bibr" href="#B38" data-jats-ref-type="bibr" data-jats-rid="B38"><sup>38</sup></a></td>
+<td style="text-align: center;">6.02<a class="reference-link xref xref-bibr" href="#B37" data-jats-ref-type="bibr" data-jats-rid="B37"><sup>37</sup></a></td>
+<td style="text-align: center;">0.60<a class="reference-link xref xref-bibr" href="#B20" data-jats-ref-type="bibr" data-jats-rid="B20"><sup>20</sup></a></td>
+</tr>
+<tr>
+<td style="text-align: left;">DeepSeek-R1/V3 (Azure)</td>
+<td style="text-align: center;">DeepSeek</td>
+<td style="text-align: center;">Microsoft Azure</td>
+<td style="text-align: center;">DGX H200/H100</td>
+<td style="text-align: center;">10.20</td>
+<td style="text-align: center;">1.12</td>
+<td style="text-align: center;">0.30</td>
+<td style="text-align: center;">4.35</td>
+<td style="text-align: center;">0.35</td>
+</tr>
+<tr>
+<td style="text-align: left;">Claude 3 Variants (3.5, 3.7 Sonnet, Haiku)</td>
+<td style="text-align: center;">Anthropic</td>
+<td style="text-align: center;">AWS</td>
+<td style="text-align: center;">DGX H200/H100<a class="reference-link xref xref-bibr" href="#B39" data-jats-ref-type="bibr" data-jats-rid="B39"><sup>39</sup></a></td>
+<td style="text-align: center;">10.20</td>
+<td style="text-align: center;">1.14<a class="reference-link xref xref-bibr" href="#B2" data-jats-ref-type="bibr" data-jats-rid="B2"><sup>2</sup></a></td>
+<td style="text-align: center;">0.18<a class="reference-link xref xref-bibr" href="#B2" data-jats-ref-type="bibr" data-jats-rid="B2"><sup>2</sup></a></td>
+<td style="text-align: center;">5.11<a class="reference-link xref xref-bibr" href="#B37" data-jats-ref-type="bibr" data-jats-rid="B37"><sup>37</sup></a></td>
+<td style="text-align: center;">0.287<a class="reference-link xref xref-bibr" href="#B9" data-jats-ref-type="bibr" data-jats-rid="B9"><sup>9</sup></a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Llama-3 Variants (3, 3.1, 3.2, 3.3)</td>
+<td style="text-align: center;">Meta</td>
+<td style="text-align: center;">AWS</td>
+<td style="text-align: center;">DGX H200/H100</td>
+<td style="text-align: center;">10.20</td>
+<td style="text-align: center;">1.14</td>
+<td style="text-align: center;">0.18</td>
+<td style="text-align: center;">5.11</td>
+<td style="text-align: center;">0.287</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap-foot">
+<div class="fn"><span class="p"><span class="sup">*</span>DGX A100 was estimated for GPT-4o mini, GPT-4 Turbo, and GPT-4. Detailed hardware justification is provided below.</span></div>
+</div>
+</figure>
+<p id="p-23">Environmental multipliers such as PUE, WUE, and CIF were assigned based on each cloud provider’s datacenter locations and corresponding regional grid characteristics. For OpenAI and DeepSeek models hosted on Microsoft Azure, we used Azure-reported PUE and site-level WUE values, while CIF and source-level WUE were derived from weighted averages of the geographic locations of Microsoft datacenters worldwide. For AWS-hosted models, including those from Anthropic and Meta, we used AWS-reported PUE, site-level WUE, compute CIF, and source-level WUE based on the regional distribution of AWS datacenters used for inference. For DeepSeek models deployed in Chinese datacenters, we used the average PUE and site-level WUE of the 30 most efficient datacenters in China, while CIF and source-level WUE were determined based on the regional locations of their known or reported datacenter deployments. A more detailed analysis of the derivation of these multipliers is available in our GitHub repository.</p>
+</section>
+<section id="sec6" class="inline-headings-section">
+<p data-jats-content-type="inline-heading"><strong>Per-query energy consumption estimation.</strong>  To quantify the energy required for a single inference, we introduce a probabilistic framework that captures the stochastic nature of LLM workloads. The model integrates standardized performance data,<a class="reference-link xref xref-bibr" href="#B3" data-jats-ref-type="bibr" data-jats-rid="B3"><sup>3</sup></a> which reports latency to first-token generation (<i>L</i>) and tokens-per-second (TPS, denoted <i>R</i>) across empirical quantiles (5<sup>th</sup>, 25<sup>th</sup>, 50<sup>th</sup>, 75<sup>th</sup>, and 95<sup>th</sup> percentiles) and three representative prompt configurations: short-form (100 input, 300 output tokens), medium (1,000 input, 1,000 output), and long-form (10,000 input, 1,500 output), reflecting variability across multiple test runs for each model and prompt configuration.</p>
+<p id="p-25">To model realistic runtime behavior, we constructed a joint distribution for <i>L</i> and <i>R</i> using a Gaussian copula with correlation coefficient <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ρ</mi><mo>=</mo><mo>&#8211;</mo><mn>0</mn><mo>.</mo><mn>3</mn></mrow></math></span>, which captures the negative dependence typically observed between latency and TPS. From this distribution, we drew 10,000 correlated samples <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><msub><mi>L</mi><mi>i</mi></msub><mo>,</mo><msub><mi>R</mi><mi>i</mi></msub><mo>)</mo></mrow></math></span>, each representing one plausible inference scenario. We additionally conducted a sensitivity analysis to evaluate the impact of the correlation coefficient <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>ρ</mi></math></span> on our total energy estimates. By varying <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>ρ</mi></math></span> from its baseline of <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#8211;</mo><mn>0</mn><mo>.</mo><mn>3</mn></mrow></math></span> to more extreme values of <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#8211;</mo><mn>0</mn><mo>.</mo><mn>4</mn></mrow></math></span> and <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#8211;</mo><mn>0</mn><mo>.</mo><mn>5</mn></mrow></math></span>, we observed a negligible change in mean energy consumption (<span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&lt;</mo><mn>0</mn><mo>.</mo><mn>015</mn><mo>%</mo></mrow></math></span>). This suggests that the model’s energy projections are highly robust to fluctuations in <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>ρ</mi></math></span> within this range. The culmination of this infrastructure-aware framework is the introduction of our formula for precisely estimating per-query energy consumption.</p>
+<p id="p-26">Let <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>L</mi><mi>i</mi></msub></math></span> capture the initialization latency that includes both the user and the system prompt embedded in the prefilling phase, and <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mtext>Output Length</mtext></mrow><msub><mi>R</mi><mi>i</mi></msub></mfrac></math></span> represents the time it takes to generate the response after the prefilling phase. Also, let <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>P</mi><mtext>GPU</mtext></msub></math></span> and <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>P</mi><mtext>non-GPU</mtext></msub></math></span> denote the rated power draw (in kW) of the GPU subsystem and the non-GPU subsystem (e.g., CPUs, SSDs, network, and cooling control electronics), respectively. The parameters <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>U</mi><mrow><mtext>GPU, min</mtext></mrow></msub></math></span> and <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>U</mi><mrow><mtext>GPU, max</mtext></mrow></msub></math></span> represent the minimum and maximum GPU utilization fractions observed during inference, while <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>U</mi><mtext>non-GPU</mtext></msub></math></span> represents the average utilization fraction for non-GPU components. The PUE factor is also incorporated to account for datacenter-level overheads.</p>
+<p id="p-27">We compute energy consumption at the lower and upper utilization bounds as:</p>
+<p><span id="Eq1" class="disp-formula"> <math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub> <mi>E</mi> <mrow> <mi>i</mi> <mo>,</mo> <mo>{</mo> <mo>min</mo> <mo>,</mo> <mo>max</mo> <mo>}</mo> </mrow> </msub> <mo>=</mo> <munder> <munder> <mfenced open="(" close=")" separators=""> <mfrac> <mrow> <msub> <mi>L</mi> <mi>i</mi> </msub> <mo>+</mo> <mfrac> <mrow> <mtext>Output Length</mtext> </mrow> <msub> <mi>R</mi> <mi>i</mi> </msub> </mfrac> </mrow> <mn>3600</mn> </mfrac> </mfenced> <mo>︸</mo> </munder> <mrow> <mtext>Total inference time</mtext> <mspace></mspace> <mo>(</mo> <msub> <mi>T</mi> <mi>i</mi> </msub> <mo>,</mo> <mspace></mspace> <mtext>hours</mtext> <mo>)</mo> </mrow> </munder> <mo>×</mo> <mfenced open="[" close="]" separators=""> <munder> <munder> <mrow> <msub> <mi>P</mi> <mtext>GPU</mtext> </msub> <mo>×</mo> <msub> <mi>U</mi> <mtext>GPU,{min,max}</mtext> </msub> </mrow> <mo>︸</mo> </munder> <mrow> <mtext>GPU power (kW)</mtext> </mrow> </munder> <mo>+</mo> <munder> <munder> <mrow> <msub> <mi>P</mi> <mtext>non-GPU</mtext> </msub> <mo>×</mo> <msub> <mi>U</mi> <mtext>non-GPU</mtext> </msub> </mrow> <mo>︸</mo> </munder> <mrow> <mtext>Non-GPU power (kW)</mtext> </mrow> </munder> </mfenced> <mo>×</mo> <mtext>PUE</mtext> </mrow> </math> <span class="article-label">(1)</span> </span></p>
+<p id="p-28">We also define an expected per-query energy as a weighted combination of both scenarios (<span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mo>max</mo></msub><mo>=</mo><mn>0</mn><mo>.</mo><mn>5</mn></mrow></math></span>), and the framework aggregates all Monte Carlo draws to produce a distribution of per-query energy outcomes. The final metrics are reported as the sample mean and standard deviation:</p>
+<p><span id="Eq2" class="disp-formula"> <math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub> <mi>E</mi> <mrow> <mi>i</mi> <mo>,</mo> <mtext>exp</mtext> </mrow> </msub> <mo>=</mo> <msub> <mi>w</mi> <mo>max</mo> </msub> <msub> <mi>E</mi> <mrow> <mi>i</mi> <mo>,</mo> <mo>max</mo> </mrow> </msub> <mo>+</mo> <mrow> <mo>(</mo> <mn>1</mn> <mo>&#8211;</mo> <msub> <mi>w</mi> <mo>max</mo> </msub> <mo>)</mo> </mrow> <msub> <mi>E</mi> <mrow> <mi>i</mi> <mo>,</mo> <mo>min</mo> </mrow> </msub> <mo>,</mo> <mspace></mspace> <msub> <mover accent="true"> <mi>E</mi> <mo>¯</mo> </mover> <mtext>query</mtext> </msub> <mo>=</mo> <mi>E</mi> <mrow> <mo>[</mo> <msub> <mi>E</mi> <mrow> <mi>i</mi> <mo>,</mo> <mtext>exp</mtext> </mrow> </msub> <mo>]</mo> </mrow> <mo>,</mo> <mspace></mspace> <msub> <mi>σ</mi> <msub> <mi>E</mi> <mtext>query</mtext> </msub> </msub> <mo>=</mo> <msqrt> <mrow> <mtext>Var</mtext> <mo>[</mo> <msub> <mi>E</mi> <mrow> <mi>i</mi> <mo>,</mo> <mtext>exp</mtext> </mrow> </msub> <mo>]</mo> </mrow> </msqrt> </mrow> </math> <span class="article-label">(2)</span> </span></p>
+<p id="p-29">This stochastic formulation captures variability in runtime, hardware utilization, and datacenter efficiency, enabling robust and reproducible estimation of per-query energy consumption across diverse inference conditions.</p>
+</section>
+<section id="sec7" class="inline-headings-section">
+<p data-jats-content-type="inline-heading"><strong>Hardware-class attribution.</strong>  We stratified LLMs into five hardware classes based on model size: Nano (&lt;7B), Micro (7–20B), Small (20–40B), Medium (40–70B), and Large (&gt;70B), assigning one, two, four, or eight GPUs accordingly. Models that do not disclose parameter counts, such as OpenAI and Anthropic flagship models (e.g., GPT-4o, Claude-3.7 Sonnet), were classified as Large, OpenAI Mini variants (e.g., GPT-4o mini) as Medium, and models labeled “Nano,” such as GPT-4.1 nano, as Small based on reported model performance (e.g., TPS, latency, and reasoning capabilities).<a class="reference-link xref xref-bibr" href="#B3" data-jats-ref-type="bibr" data-jats-rid="B3"><sup>3</sup></a></p>
+<p id="p-31">AI companies and cloud providers typically rely on dynamic batching to optimize GPU utilization while maintaining low latency.<a class="reference-link xref xref-bibr" href="#B24" data-jats-ref-type="bibr" data-jats-rid="B24"><sup>24</sup></a> Although actual batch sizes fluctuate depending on incoming demand, they are generally constrained to a narrow range below 16 to preserve responsiveness. Benchmarks<a class="reference-link xref xref-bibr" href="#B3" data-jats-ref-type="bibr" data-jats-rid="B3"><sup>3</sup></a> show that even for large prompts, most models maintain a first-token latency below one second. Moreover, prior studies<a class="reference-link xref xref-bibr" href="#B6" data-jats-ref-type="bibr" data-jats-rid="B6"><sup>6</sup></a><sup>,</sup><a class="reference-link xref xref-bibr" href="#B35" data-jats-ref-type="bibr" data-jats-rid="B35"><sup>35</sup></a> show that these latency values are consistent with batch sizes from four to 16. This suggests that real-world deployments prioritize small, latency-sensitive batches over maximal throughput. Accordingly, we adopted a batch size of eight for all primary calculations, which is a practical midpoint between common deployment scenarios. Additional sensitivity results and discussion are provided in Appendix B and the project repository. The number of GPUs and their allocated power draw utilization rates for H100 systems were estimated from Splitwise,<a class="reference-link xref xref-bibr" href="#B35" data-jats-ref-type="bibr" data-jats-rid="B35"><sup>35</sup></a> the LPU study,<a class="reference-link xref xref-bibr" href="#B5" data-jats-ref-type="bibr" data-jats-rid="B5"><sup>5</sup></a> and LLM-Inference-Bench.<a class="reference-link xref xref-bibr" href="#B6" data-jats-ref-type="bibr" data-jats-rid="B6"><sup>6</sup></a> For A100 systems, we adopted measurements from Patel et al. and Kakolyris et al.’s work.<a class="reference-link xref xref-bibr" href="#B13" data-jats-ref-type="bibr" data-jats-rid="B13"><sup>13</sup></a><sup>,</sup><a class="reference-link xref xref-bibr" href="#B27" data-jats-ref-type="bibr" data-jats-rid="B27"><sup>27</sup></a> Utilization rates are calculated as:</p>
+<p><span id="Eq3" class="disp-formula"> <math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub> <mi>U</mi> <mrow> <mtext>GPU total</mtext> </mrow> </msub> <mo>=</mo> <mfrac> <mrow> <mi>G</mi> <mo>×</mo> <msub> <mi>D</mi> <mtext>GPU</mtext> </msub> </mrow> <mrow> <mi>N</mi> <mo>×</mo> <mi>B</mi> </mrow> </mfrac> <mo>,</mo> <mspace></mspace> <mspace></mspace> <msub> <mi>U</mi> <mrow> <mtext>non-GPU total</mtext> </mrow> </msub> <mo>=</mo> <mfrac> <mrow> <mi>G</mi> <mo>×</mo> <msub> <mi>D</mi> <mtext>non-GPU</mtext> </msub> </mrow> <mrow> <mi>N</mi> <mo>×</mo> <mi>B</mi> </mrow> </mfrac> </mrow> </math> <span class="article-label">(3)</span> </span></p>
+<p id="p-32">where <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>G</mi></math></span> is the number of GPUs assigned per model, <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>=</mo><mn>8</mn></mrow></math></span> is the number of GPUs per node, and <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo>=</mo><mn>8</mn></mrow></math></span> is the batch size. <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>D</mi><mtext>GPU</mtext></msub></math></span> denotes the assigned GPUs’ power draw, expressed as a fraction of their maximum power draw, while <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mtext>non-GPU</mtext></msub><mo>=</mo><mn>0</mn><mo>.</mo><mn>5</mn></mrow></math></span> represents the conservatively assigned fixed utilization fraction for non-GPU components (e.g., CPU, memory, storage, cooling) relative to their peak power draw.<a class="reference-link xref xref-bibr" href="#B14" data-jats-ref-type="bibr" data-jats-rid="B14"><sup>14</sup></a> We exclude idle power consumption from unutilized GPUs in partially loaded nodes, as deployment-specific telemetry is unavailable to determine whether such capacity is reassigned, load-balanced, or remains idle. <a class="xref xref-table" href="#T2" data-jats-ref-type="table" data-jats-rid="T2">Table 2</a> summarizes GPU and non-GPU power utilization rates. Values are rounded to typical intervals observed during inference, accounting for input processing spikes, output length, decoding complexity, and a batch size of eight parallel requests. A more detailed table of our experimental details is provided in Appendix C.</p>
+<figure id="T2" class="table-wrap" data-jats-position="float">
+<div class="caption"><span class="caption-label">Table 2. </span> <span class="p">Estimated node-level GPU and non-GPU utilization by model class for H100 and A100.</span></div>
+<div class="table-container">
+<table class="table table-bordered table-condensed table-hover" data-jats-frame="hsides" data-jats-rules="rows">
+<colgroup>
+<col align="left" valign="top" />
+<col align="center" valign="top" />
+<col align="center" valign="top" />
+<col align="center" valign="top" />
+<col align="center" valign="top" />
+<col align="center" valign="top" />
+<col align="left" valign="top" /> </colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Class</th>
+<th style="text-align: center;">GPU Count</th>
+<th style="text-align: center;">D<sub>GPU</sub> (H100)</th>
+<th style="text-align: center;">D<sub>GPU</sub> (A100)</th>
+<th style="text-align: center;">U<sub>GPU total</sub> (H100)</th>
+<th style="text-align: center;">U<sub>GPU total</sub> (A100)</th>
+<th style="text-align: left;">U<sub>non-GPU total</sub></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Nano</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">35–65%</td>
+<td style="text-align: center;">80–90%</td>
+<td style="text-align: center;">0.55–1.00%</td>
+<td style="text-align: center;">1.25–1.50%</td>
+<td style="text-align: left;">0.78%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Micro</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">50–80%</td>
+<td style="text-align: center;">90–100%</td>
+<td style="text-align: center;">0.75–1.25%</td>
+<td style="text-align: center;">1.50–1.60%</td>
+<td style="text-align: left;">0.78%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Small</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">55–80%</td>
+<td style="text-align: center;">N/A</td>
+<td style="text-align: center;">1.70–2.50%</td>
+<td style="text-align: center;">N/A</td>
+<td style="text-align: left;">1.60%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">50–70%</td>
+<td style="text-align: center;">100–110%</td>
+<td style="text-align: center;">3.00–4.50%</td>
+<td style="text-align: center;">6.25–7.00%</td>
+<td style="text-align: left;">3.13%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Large</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">45–60%</td>
+<td style="text-align: center;">100–120%</td>
+<td style="text-align: center;">5.50–7.50%</td>
+<td style="text-align: center;">12.5–15.0%</td>
+<td style="text-align: left;">6.25%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+<section id="sec8" class="inline-headings-section">
+<p data-jats-content-type="inline-heading"><strong>GPT-4, GPT-4 Turbo, and GPT-4o mini hardware estimation.</strong>  We observed that GPT-4o mini exhibits lower throughput and higher latency on OpenAI’s API than on Microsoft Azure under identical prompt settings, and both variants underperform OpenAI’s GPT-4o. This gap is inconsistent with H200-class deployment and is more consistent with OpenAI serving GPT-4o mini on older A100-class infrastructure, while Azure serves it on H100-class systems. Accordingly, we treat GPT-4o mini as A100-backed in our estimates; we also assume GPT-4 and GPT-4 Turbo run on A100 systems based on prior reports and their low throughput/high latency.<a class="reference-link xref xref-bibr" href="#B26" data-jats-ref-type="bibr" data-jats-rid="B26"><sup>26</sup></a> Detailed statistical tests and supporting plots are available in the project repository.</p>
+</section>
+</section>
+<section id="sec9" class="inline-headings-section">
+<p data-jats-content-type="inline-heading"><strong>Per-query water consumption and carbon emissions estimation.</strong>  This study focuses exclusively on operational emissions and resource consumption during the model’s inference phase. Accordingly, embodied emissions and water use from hardware manufacturing and supply chains (scope 3) are excluded because they are not directly relevant to real-time deployment and could inflate per-query estimates when applied without deployment-specific attribution or when model lifecycles remain ongoing. For water usage, we focus solely on water consumption (water permanently removed from the source). For carbon emissions, we exclude scope 1 emissions, as they are generally negligible compared to scope 2 emissions due to the infrequent use of on-site fuel combustion for backup generators and facility heating in datacenters.<a class="reference-link xref xref-bibr" href="#B4" data-jats-ref-type="bibr" data-jats-rid="B4"><sup>4</sup></a></p>
+<p id="p-36">Water consumption and carbon emissions per query are calculated as:</p>
+<p><span id="Eq4" class="disp-formula"> <math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mtext>Water (L)</mtext> <mo>=</mo> <munder> <munder> <mrow> <mfrac> <msub> <mi>E</mi> <mtext>query</mtext> </msub> <mtext>PUE</mtext> </mfrac> <mo>·</mo> <msub> <mtext>WUE</mtext> <mtext>site</mtext> </msub> </mrow> <mo>︸</mo> </munder> <mrow> <mtext>On-site cooling</mtext> </mrow> </munder> <mo>+</mo> <munder> <munder> <mrow> <msub> <mi>E</mi> <mtext>query</mtext> </msub> <mo>·</mo> <msub> <mtext>WUE</mtext> <mtext>source</mtext> </msub> </mrow> <mo>︸</mo> </munder> <mrow> <mtext>Off-site electricity</mtext> </mrow> </munder> <mo>,</mo> <mspace></mspace> <mspace></mspace> <mtext>Carbon (kgCO</mtext> <msub> <mrow></mrow> <mn>2</mn> </msub> <mtext>e)</mtext> <mo>=</mo> <msub> <mi>E</mi> <mtext>query</mtext> </msub> <mo>·</mo> <mtext>CIF</mtext> </mrow> </math> <span class="article-label">(4)</span> </span></section>
+<section id="sec10" class="inline-headings-section">
+<p data-jats-content-type="inline-heading"><strong>Eco-efficiency via data envelopment analysis (DEA).</strong>  We applied cross-efficiency DEA to evaluate each model’s effectiveness in converting environmental resources into functional intelligence. Inputs include per-query energy consumption, PUE, <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mtext>WUE</mtext><mtext>source</mtext></msub></math></span>, <span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mtext>WUE</mtext><mtext>site</mtext></msub></math></span>, and CIF. The output is the Artificial Intelligence Index, a composite score weighted across multiple benchmark domains. Specifically, reasoning and knowledge tasks (MMLU-Pro, HLE, GPQA) collectively contribute 50% of the index (1/6 each); mathematical proficiency (MATH-500, AIME) contributes 25% (1/8 each); and coding ability (SciCode, LiveCodeBench) accounts for the remaining 25% (1/8 each), with individual benchmark scores reported as mean performance (± standard deviation) where available.</p>
+<p id="p-38">Cross-efficiency measures a model’s eco-efficiency not only from its own optimal weighting of inputs and outputs but also from the perspective of all other models in the set. By incorporating peer evaluations, this method reduces self-assessment bias and highlights models that perform consistently well across different efficiency criteria. The resulting cross-efficiency scores provide a more balanced and comparative view of how models trade off performance and environmental impact.</p>
+</section>
+</section>
+<section id="sec11" class="sec">
+<h2 class="heading">Experimental Evaluation</h2>
+<p id="p-39">We benchmarked the environmental footprint of 30 LLMs across three modalities: energy consumption, water consumption, and carbon emissions, based on <a class="xref xref-disp-formula" href="#Eq2" data-jats-ref-type="disp-formula" data-jats-rid="Eq2">equations 2</a> and <a class="xref xref-disp-formula" href="#Eq4" data-jats-ref-type="disp-formula" data-jats-rid="Eq4">4</a>. For the long-form query evaluation, GPT-4 and Llama-3 (8B and 70B) were excluded due to context window limitations. The data was collected on October 26, 2025, using a snapshot dataset from our GitHub repository.</p>
+<section id="sec12" class="inline-headings-section">
+<p data-jats-content-type="inline-heading"><strong>Energy consumption.</strong>  <a class="xref xref-table" href="#T3" data-jats-ref-type="table" data-jats-rid="T3">Table 3</a> highlights how energy consumption scales with prompt length and model architecture. Llama-3.1 8B is the most efficient, requiring only 0.443Wh for long prompts (approximately 7,000 words of input and 1,000 words of output), followed by Llama-3.2 1B and Llama-3.2 3B at 0.552Wh and 0.707Wh, respectively. In contrast, DeepSeek-R1 (DS) consumes 29.075Wh, approximately 65 times that of the most efficient model, underscoring the substantial overhead of reasoning models.</p>
+<figure id="T3" class="table-wrap" data-jats-position="float">
+<div class="caption"><span class="caption-label">Table 3. </span> <span class="p">Energy consumption (mean ± std dev) per model across three prompt sizes (Wh).</span></div>
+<div class="table-container">
+<table class="table table-bordered table-condensed table-hover" data-jats-frame="hsides" data-jats-rules="rows">
+<colgroup>
+<col align="center" valign="top" />
+<col align="center" valign="top" />
+<col align="center" valign="top" />
+<col align="center" valign="top" /> </colgroup>
+<thead>
+<tr>
+<th style="text-align: center;">Model</th>
+<th style="text-align: center;">Energy Consumption (100 input-300 output) (Wh)</th>
+<th style="text-align: center;">Energy Consumption (1k input-1k output) (Wh)</th>
+<th style="text-align: center;">Energy Consumption (10k input-1.5k output) (Wh)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">GPT-4.1</td>
+<td style="text-align: center;">0.871 ± 0.302</td>
+<td style="text-align: center;">3.161 ± 0.515</td>
+<td style="text-align: center;">4.833 ± 0.650</td>
+</tr>
+<tr>
+<td style="text-align: center;">GPT-4.1 mini</td>
+<td style="text-align: center;">0.450 ± 0.081</td>
+<td style="text-align: center;">1.545 ± 0.211</td>
+<td style="text-align: center;">2.122 ± 0.348</td>
+</tr>
+<tr>
+<td style="text-align: center;">GPT-4.1 nano</td>
+<td style="text-align: center;">0.207 ± 0.047</td>
+<td style="text-align: center;">0.575 ± 0.108</td>
+<td style="text-align: center;">0.827 ± 0.094</td>
+</tr>
+<tr>
+<td style="text-align: center;">o4-mini (high)</td>
+<td style="text-align: center;">3.649 ± 1.468</td>
+<td style="text-align: center;">7.380 ± 2.177</td>
+<td style="text-align: center;">7.237 ± 1.674</td>
+</tr>
+<tr>
+<td style="text-align: center;">o3</td>
+<td style="text-align: center;">1.177 ± 0.224</td>
+<td style="text-align: center;">5.153 ± 2.107</td>
+<td style="text-align: center;">12.222 ± 1.082</td>
+</tr>
+<tr>
+<td style="text-align: center;">o3-mini (high)</td>
+<td style="text-align: center;">3.012 ± 0.991</td>
+<td style="text-align: center;">6.865 ± 1.33</td>
+<td style="text-align: center;">5.389 ± 1.183</td>
+</tr>
+<tr>
+<td style="text-align: center;">o3-mini</td>
+<td style="text-align: center;">0.674 ± 0.015</td>
+<td style="text-align: center;">2.423 ± 0.237</td>
+<td style="text-align: center;">3.525 ± 0.168</td>
+</tr>
+<tr>
+<td style="text-align: center;">o1</td>
+<td style="text-align: center;">2.268 ± 0.654</td>
+<td style="text-align: center;">4.047 ± 0.497</td>
+<td style="text-align: center;">6.181 ± 0.877</td>
+</tr>
+<tr>
+<td style="text-align: center;">o1-mini</td>
+<td style="text-align: center;">0.535 ± 0.182</td>
+<td style="text-align: center;">1.547 ± 0.405</td>
+<td style="text-align: center;">2.317 ± 0.530</td>
+</tr>
+<tr>
+<td style="text-align: center;">GPT-4o (Mar ’25)</td>
+<td style="text-align: center;">0.423 ± 0.085</td>
+<td style="text-align: center;">1.215 ± 0.241</td>
+<td style="text-align: center;">2.875 ± 0.421</td>
+</tr>
+<tr>
+<td style="text-align: center;">GPT-4o mini</td>
+<td style="text-align: center;">0.577 ± 0.139</td>
+<td style="text-align: center;">1.897 ± 0.570</td>
+<td style="text-align: center;">3.098 ± 0.639</td>
+</tr>
+<tr>
+<td style="text-align: center;">GPT-4 Turbo</td>
+<td style="text-align: center;">1.699 ± 0.355</td>
+<td style="text-align: center;">5.940 ± 1.441</td>
+<td style="text-align: center;">9.877 ± 1.304</td>
+</tr>
+<tr>
+<td style="text-align: center;">GPT-4</td>
+<td style="text-align: center;">1.797 ± 0.259</td>
+<td style="text-align: center;">6.925 ± 1.553</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">DeepSeek-R1 (DS)<sup>*</sup></td>
+<td style="text-align: center;">19.251 ± 9.449</td>
+<td style="text-align: center;">24.596 ± 9.400</td>
+<td style="text-align: center;">29.078 ± 9.725</td>
+</tr>
+<tr>
+<td style="text-align: center;">DeepSeek-V3 (DS)<sup>*</sup></td>
+<td style="text-align: center;">2.777 ± 0.223</td>
+<td style="text-align: center;">8.864 ± 0.724</td>
+<td style="text-align: center;">13.162 ± 1.126</td>
+</tr>
+<tr>
+<td style="text-align: center;">DeepSeek-R1 (AZ)<sup>†</sup></td>
+<td style="text-align: center;">2.353 ± 1.129</td>
+<td style="text-align: center;">4.331 ± 1.695</td>
+<td style="text-align: center;">7.410 ± 2.159</td>
+</tr>
+<tr>
+<td style="text-align: center;">DeepSeek-V3 (AZ)<sup>†</sup></td>
+<td style="text-align: center;">0.742 ± 0.125</td>
+<td style="text-align: center;">2.165 ± 0.578</td>
+<td style="text-align: center;">3.696 ± 0.221</td>
+</tr>
+<tr>
+<td style="text-align: center;">Claude-3.7 Sonnet</td>
+<td style="text-align: center;">0.950 ± 0.040</td>
+<td style="text-align: center;">2.989 ± 0.201</td>
+<td style="text-align: center;">5.671 ± 0.302</td>
+</tr>
+<tr>
+<td style="text-align: center;">Claude-3.5 Sonnet</td>
+<td style="text-align: center;">0.973 ± 0.066</td>
+<td style="text-align: center;">3.638 ± 0.256</td>
+<td style="text-align: center;">7.772 ± 0.345</td>
+</tr>
+<tr>
+<td style="text-align: center;">Claude-3.5 Haiku</td>
+<td style="text-align: center;">0.975 ± 0.063</td>
+<td style="text-align: center;">4.464 ± 0.283</td>
+<td style="text-align: center;">8.010 ± 0.338</td>
+</tr>
+<tr>
+<td style="text-align: center;">Llama-3 8B</td>
+<td style="text-align: center;">0.108 ± 0.002</td>
+<td style="text-align: center;">0.370 ± 0.005</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">Llama-3 70B</td>
+<td style="text-align: center;">0.861 ± 0.022</td>
+<td style="text-align: center;">2.871 ± 0.094</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">Llama-3.1 8B</td>
+<td style="text-align: center;">0.052 ± 0.008</td>
+<td style="text-align: center;">0.172 ± 0.015</td>
+<td style="text-align: center;">0.443 ± 0.028</td>
+</tr>
+<tr>
+<td style="text-align: center;">Llama-3.1 70B</td>
+<td style="text-align: center;">1.271 ± 0.020</td>
+<td style="text-align: center;">4.525 ± 0.053</td>
+<td style="text-align: center;">19.183 ± 0.560</td>
+</tr>
+<tr>
+<td style="text-align: center;">Llama-3.1 405B</td>
+<td style="text-align: center;">2.226 ± 0.142</td>
+<td style="text-align: center;">9.042 ± 0.385</td>
+<td style="text-align: center;">25.202 ± 0.526</td>
+</tr>
+<tr>
+<td style="text-align: center;">Llama-3.2 1B</td>
+<td style="text-align: center;">0.109 ± 0.013</td>
+<td style="text-align: center;">0.342 ± 0.025</td>
+<td style="text-align: center;">0.552 ± 0.059</td>
+</tr>
+<tr>
+<td style="text-align: center;">Llama-3.2 3B</td>
+<td style="text-align: center;">0.143 ± 0.006</td>
+<td style="text-align: center;">0.479 ± 0.017</td>
+<td style="text-align: center;">0.707 ± 0.020</td>
+</tr>
+<tr>
+<td style="text-align: center;">Llama-3.2-vision 11B</td>
+<td style="text-align: center;">0.078 ± 0.021</td>
+<td style="text-align: center;">0.242 ± 0.071</td>
+<td style="text-align: center;">1.087 ± 0.060</td>
+</tr>
+<tr>
+<td style="text-align: center;">Llama-3.2-vision 90B</td>
+<td style="text-align: center;">1.235 ± 0.054</td>
+<td style="text-align: center;">4.534 ± 0.448</td>
+<td style="text-align: center;">6.852 ± 0.780</td>
+</tr>
+<tr>
+<td style="text-align: center;">Llama-3.3 70B</td>
+<td style="text-align: center;">0.237 ± 0.023</td>
+<td style="text-align: center;">0.760 ± 0.079</td>
+<td style="text-align: center;">1.447 ± 0.188</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap-foot">
+<div class="fn"><span class="p"><span class="sup">*</span> DeepSeek Host</span></div>
+<div class="fn"><span class="p"><span class="sup">†</span> Microsoft Azure Host</span></div>
+</div>
+</figure>
+<p id="p-44">The Llama family exhibits clear scaling effects: Energy use increases from 0.443Wh at 8B parameters to 25.202Wh at 405B parameters, illustrating steep power demands at high parameter counts. Additionally, the DeepSeek models reveal the striking effects of infrastructure. DeepSeek-R1 and DeepSeek-V3 hosted on DeepSeek’s own servers consume 29.078Wh and 13.162Wh, while the same models on Azure use just 7.410Wh and 3.696Wh, more than 70% less energy. This gap highlights that hardware and datacenter efficiency, not model design alone, drives real-world energy use. For context, a single long query to DeepSeek-R1 (DS) consumes about as much electricity as running a 65-inch LED television (<span class="inline-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>≈</mo><mn>130</mn><mspace></mspace><mi>W</mi></mrow></math></span>) for roughly 13 minutes. GPT-4o and GPT-4o mini also show that infrastructure can outweigh model size in determining energy efficiency. For instance, GPT-4o consumes around 2.875Wh, while GPT-4o mini’s consumption is slightly higher at 3.098Wh due to deployment on A100 hardware rather than H200/H100s.</p>
+</section>
+<section id="sec13" class="inline-headings-section">
+<p data-jats-content-type="inline-heading"><strong>Water and carbon emissions.</strong>  <a class="xref xref-fig" href="#F1" data-jats-ref-type="fig" data-jats-rid="F1">Figure 1</a> showcases the water consumption and carbon emissions of models for medium-sized prompts. The most resource-efficient systems, such as Llama-3.2 1B, Llama-3.2 3B, Llama-3.1 8B, and Llama-3 8B, emit less than 0.3gCO<sub>2</sub>e and consume under 4mL of water even for long-form prompts, demonstrating exceptional sustainability across scales.</p>
+<figure id="F1" class="fig" data-jats-position="float">
+<div class="image-container"><img decoding="async" class="graphic" title="Figure 1. " src="3830021_fig01.svg" alt="" data-image-id="F1" data-image-type="figure" /><img loading="lazy" decoding="async" class="alignnone size-full wp-image-817727" src="https://cacm.acm.org/wp-content/uploads/2026/12/Fig.1.Hungry.jpg" alt="Figure 1. How Hungry" width="1700" height="964" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Fig.1.Hungry.jpg 1700w, https://cacm.acm.org/wp-content/uploads/2026/12/Fig.1.Hungry.jpg?resize=300,170 300w, https://cacm.acm.org/wp-content/uploads/2026/12/Fig.1.Hungry.jpg?resize=768,436 768w, https://cacm.acm.org/wp-content/uploads/2026/12/Fig.1.Hungry.jpg?resize=1024,581 1024w, https://cacm.acm.org/wp-content/uploads/2026/12/Fig.1.Hungry.jpg?resize=1536,871 1536w, https://cacm.acm.org/wp-content/uploads/2026/12/Fig.1.Hungry.jpg?resize=1600,907 1600w, https://cacm.acm.org/wp-content/uploads/2026/12/Fig.1.Hungry.jpg?resize=620,352 620w" sizes="auto, (max-width: 1700px) 100vw, 1700px" /></div>
+</figure>
+<p id="p-47">In contrast, large-scale and reasoning models such as o3, DeepSeek-R1 (DS), and DeepSeek-V3 (DS) exhibit substantially higher footprints. DeepSeek-R1 (DS) consumes more than 200mL of water and emits approximately 17gCO<sub>2</sub>e per long query, while the same model on Azure consumes only 34mL and emits 2.5gCO<sub>2</sub>e, a reduction of nearly 85%. These figures suggest that environmental impacts are shaped not only by model architecture but also by deployment strategies and regional infrastructure conditions. In particular, the elevated emissions and water usage observed in DeepSeek models likely reflect inefficiencies in their datacenters, including higher PUEs, suboptimal cooling technologies, and less efficient hardware.</p>
+</section>
+<section id="sec14" class="inline-headings-section">
+<p data-jats-content-type="inline-heading"><strong>Validation against public disclosures and independent testing.</strong>  Public disclosures of inference-level energy and carbon data remain limited, but a few recent statements provide useful reference points for cross-validation. In June 2025, the OpenAI CEO reported that the default ChatGPT model consumed approximately 0.34Wh per query.<a class="reference-link xref xref-bibr" href="#B1" data-jats-ref-type="bibr" data-jats-rid="B1"><sup>1</sup></a> Knowing that GPT-4o was the default deployment at that time, this likely corresponds to GPT-4o-level inference. Our framework estimates 0.42Wh (±0.085Wh) for a short GPT-4o prompt (0.37Wh without datacenter overhead), within 19% of Altman’s figure. Similarly, the results for Mistral Large 2 align closely with Mistral’s published life-cycle assessment (LCA) report,<a class="reference-link xref xref-bibr" href="#B19" data-jats-ref-type="bibr" data-jats-rid="B19"><sup>19</sup></a> which cites approximately 1.14gCO<sub>2</sub>e per 400-token query. Our corresponding estimate for 300 tokens (0.82gCO<sub>2</sub>e, ±0.10gCO<sub>2</sub>e) scales to roughly 1.09gCO<sub>2</sub>e when normalized to 400 tokens, showcasing alignment within one standard deviation. Additionally, by testing Llama-3.1 8B on a Google Colab NVIDIA H100 SXM instance, we observed 0.027Wh for ∼300 tokens, compared to an estimate of 0.0301Wh (±0.0045Wh). For ∼1000 tokens, the measured average is 0.087Wh vs. an estimated 0.1005Wh (±0.0086Wh), remaining within one standard deviation in both cases (data is available on our GitHub repository). Together, these alignments between independent disclosures, testing, and our modeled results suggest that the framework reproduces realistic operational conditions for modern LLM inference.</p>
+</section>
+</section>
+<section id="sec15" class="sec">
+<h2 class="heading">Cross-Efficiency DEA Results</h2>
+<p id="p-49">Before presenting the eco-efficiency results, it is worth noting that Claude 3.5 Sonnet, GPT-4/Turbo, o3/o1/4o mini, and Llama-3/3.2 were excluded because benchmark results were unavailable for certain tests. Since cross-efficiency requires complete inputs and outputs, these models could not be evaluated fairly. As shown in Figure 4 in Appendix D, Claude 3.7 Sonnet leads the efficiency frontier with a score of 0.845, a particularly notable result given that its AI Index of 31 is not the highest in the cohort; it is outperformed on raw intelligence by o3 (38), o4-mini high (33), and even o1 (31, identical). This indicates that Claude 3.7 Sonnet’s dominance is driven not by output superiority but rather by a lower environmental footprint per unit of intelligence delivered. o3 follows at 0.791, but its top-tier AI Index is partially penalized by comparatively high energy and water consumption. More telling is the case of o1: Despite sharing Claude 3.7 Sonnet’s AI Index of 31, it scores 0.634, a 25% gap attributable purely to environmental inefficiency. When considered alongside o1’s high cost, this makes it a particularly unattractive choice; o4-mini (high) delivers a higher AI Index of 33, with a score of 0.649, and a substantially lower cost and environmental burden, rendering o1 bettered on both dimensions.</p>
+<p id="p-50">Conversely, DeepSeek R1 (DS) and DeepSeek V3 (DS) record the lowest scores, at 0.206 and 0.198, respectively, indicating significant infrastructural inefficiencies despite competitive output quality. Their Azure-hosted counterparts show markedly improved efficiency, DeepSeek R1 (AZ) at 0.548 and DeepSeek V3 (AZ) at 0.499, demonstrating that eco-efficiency is not solely a function of model design but is also critically mediated by deployment infrastructure. Nevertheless, both Azure-hosted variants remain mid-tier due to the availability of more performant and environmentally efficient alternatives such as Claude 3.5 Haiku (0.508) and Claude 3.7 Sonnet. Ultimately, eco-efficiency remains a multidimensional optimization problem. This analysis demonstrates that model selection must balance output quality against environmental impacts, as different models provide different utility per unit of resource consumption for specific workloads, shedding light on the effectiveness of SLMs for simple tasks and reasoning models for higher-complexity ones, and the importance of infrastructural efficiency. A more detailed explanation of how cross-efficiency DEA works is provided in Appendix D.</p>
+</section>
+<section id="sec16" class="sec">
+<h2 class="heading">Environmental Impact Case Study</h2>
+<section id="sec17" class="inline-headings-section">
+<p data-jats-content-type="inline-heading"><strong>Estimated 2025 annual environmental footprint of GPT-4o inference.</strong>  To estimate the 2025 environmental footprint of GPT-4o inference, we begin with a baseline of 1 billion daily ChatGPT queries, as reported by OpenAI in December 2024,<a class="reference-link xref xref-bibr" href="#B31" data-jats-ref-type="bibr" data-jats-rid="B31"><sup>31</sup></a> and conservatively attribute 700 million of these to GPT-4o as the default model. To capture realistic growth dynamics, we apply a 20% monthly prompt growth rate from January to May, mirroring the documented rise in ChatGPT’s weekly active users from 300 million to 800 million during that period,<a class="reference-link xref xref-bibr" href="#B31" data-jats-ref-type="bibr" data-jats-rid="B31"><sup>31</sup></a> followed by a gradual deceleration through December. This yields approximately 772 billion queries, about 15% of the total number of Google searches in 2024. Assuming a conservative 80%/20% split between short and medium-length prompts, the total annual inference energy demand is estimated to be between 391,509MWh and 463,269MWh. This exceeds the annual electricity consumption of roughly 35,000–42,000 U.S. households, or 50–60 inpatient hospitals. Translating these values into water usage, GPT-4o inference evaporates between 1.33 and 1.58 million kiloliters (kL) of freshwater, enough to fill over 500–630 Olympic-sized pools or to support the annual drinking needs of 1.2–1.4 million people, representing water permanently lost to local ecosystems rather than recycled. In carbon terms, the associated emissions range from 138,125 to 163,441 tons of CO<sub>2</sub>e, equivalent to the yearly emissions of around 30,000–35,000 gasoline-powered cars or roughly 2,300–2,700 transatlantic flights between Boston and London. Offsetting this carbon footprint would require more than 138,000 acres of U.S. forest, an area comparable to the size of Chicago, highlighting how the aggregation of billions of queries can already impose a massive and rapidly growing environmental burden.</p>
+</section>
+<section id="sec18" class="inline-headings-section">
+<p data-jats-content-type="inline-heading"><strong>GPT-5 adaptive model routing case study.</strong>  The launch of GPT-5 introduced adaptive model routing, a mechanism that provides a unified system for automatically determining whether to use a fast variant or a more computationally intensive “Thinking” model based on prompt complexity. However, this adaptability introduces substantial variability in energy consumption across reasoning modes, as shown in <a class="xref xref-fig" href="#F2" data-jats-ref-type="fig" data-jats-rid="F2">Figure 2</a>. For medium-length queries, the average energy consumption ranges from 2.33Wh for minimal reasoning to 17.15Wh for high reasoning, representing a more than sevenfold increase. Despite this variance, GPT-5 remains relatively efficient at lower levels of reasoning. For instance, a short, minimal reasoning query consumes only 0.67Wh, a value comparable to GPT-4o’s 0.42Wh per short prompt. Conversely, a long, high-reasoning query reaches an average of 33.8Wh, comparable to the most energy-intensive models analyzed in this study. These results suggest that while adaptive routing optimizes computational resources by tailoring reasoning level to task complexity, it also amplifies the environmental footprint of cognitively demanding prompts. This finding underscores the growing importance of prompt-level efficiency analysis for next-generation LLMs.</p>
+<figure id="F2" class="fig" data-jats-position="float">
+<div class="image-container"><img decoding="async" class="graphic" title="Figure 2. " src="3830021_fig02.svg" alt="" data-image-id="F2" data-image-type="figure" /><img loading="lazy" decoding="async" class="alignnone size-full wp-image-817729" src="https://cacm.acm.org/wp-content/uploads/2026/12/Fig.2.Hungry.jpg" alt="Figure 2. How Hungry" width="1700" height="909" srcset="https://cacm.acm.org/wp-content/uploads/2026/12/Fig.2.Hungry.jpg 1700w, https://cacm.acm.org/wp-content/uploads/2026/12/Fig.2.Hungry.jpg?resize=300,160 300w, https://cacm.acm.org/wp-content/uploads/2026/12/Fig.2.Hungry.jpg?resize=768,411 768w, https://cacm.acm.org/wp-content/uploads/2026/12/Fig.2.Hungry.jpg?resize=1024,548 1024w, https://cacm.acm.org/wp-content/uploads/2026/12/Fig.2.Hungry.jpg?resize=1536,821 1536w, https://cacm.acm.org/wp-content/uploads/2026/12/Fig.2.Hungry.jpg?resize=1600,856 1600w, https://cacm.acm.org/wp-content/uploads/2026/12/Fig.2.Hungry.jpg?resize=620,332 620w" sizes="auto, (max-width: 1700px) 100vw, 1700px" /></div>
+</figure>
+</section>
+</section>
+<section id="sec19" class="sec">
+<h2 class="heading">Discussion and Policy Implications</h2>
+<p id="p-54">Our findings underscore that infrastructure is a decisive factor in the sustainability of AI inference. While model architecture drives theoretical efficiency, real-world outcomes depend heavily on deployment conditions, renewable energy sourcing, and hardware generation. For example, GPT-4o mini consumes roughly 20% more energy than GPT-4o due to its reliance on older A100 nodes. However, it is important to note that extending the lifespan of old hardware by deploying older models reduces scope 3 emissions associated with building newer chips. Similarly, DeepSeek-R1 and DeepSeek-V3 hosted on DeepSeek’s servers are significantly more energy-intensive than their Azure-hosted counterparts. These contrasts reveal that sustainability gains can arise as much from datacenter design and operational efficiency as from model innovation, emphasizing the need for sustainable AI deployment.</p>
+<p id="p-55">However, efficiency alone is not a safeguard against growing environmental impact. The field increasingly faces a rebound effect consistent with the Jevons Paradox: As AI systems become cheaper and faster, demand and aggregate resource use expand. LLMs now perform many tasks far more efficiently than humans,<a class="reference-link xref xref-bibr" href="#B30" data-jats-ref-type="bibr" data-jats-rid="B30"><sup>30</sup></a> yet their widespread adoption magnifies their overall footprint. Without systemic checks, total environmental costs may outpace the efficiency improvements that made these systems viable in the first place. Sustainable deployment, therefore, requires evaluating how model capabilities scale relative to environmental cost. To address this, we propose the AI eco-efficiency score as a principled framework for benchmarking model-level eco-efficiency by evaluating each model’s ability to convert environmental and financial resources into raw performance, reinforcing the need for model selection based on workload type and task complexity.</p>
+<p id="p-56">This highlights the efficiency advantages of smaller, task-specific models (SLMs). For many simpler tasks, SLMs can deliver performance comparable to that of larger models, while requiring significantly less computational and energy resources.<a class="reference-link xref xref-bibr" href="#B11" data-jats-ref-type="bibr" data-jats-rid="B11"><sup>11</sup></a> Strategically deploying multiple SLMs with automated routing can replicate the capabilities of a single large model, combining flexibility with resource efficiency. In addition, optimizing batch sizes, even at the cost of modest increases in latency, can significantly reduce the per-inference environmental footprint.<a class="reference-link xref xref-bibr" href="#B11" data-jats-ref-type="bibr" data-jats-rid="B11"><sup>11</sup></a></p>
+<p id="p-57">Achieving genuine sustainability will demand model-level innovation, infrastructure-level regulation, and sustainable deployment strategies. Policymakers should consider setting thresholds for permissible per-inference environmental footprints, achievable through architectural advances such as sparsity and quantization, or through cleaner energy sourcing and more efficient cooling. Our framework provides a standardized means of quantifying and comparing such efforts. Ultimately, transparent reporting of per-inference resource metrics will be essential to align AI progress with planetary boundaries and to ensure that efficiency translates into true environmental sustainability.</p>
+</section>
+<section id="sec20" class="sec">
+<h2 class="heading">Conclusion, Limitations, and Future Work</h2>
+<p id="p-58">This article introduces the first large-scale, infrastructure-aware framework for benchmarking the environmental footprint of LLM inference, integrating API performance, environmental multipliers, and statistical inference to estimate energy, water, and carbon costs under real-world conditions. Using cross-efficiency DEA, we assess how effectively models convert environmental and financial resources into performance, showing that SLMs are more viable for low-complexity tasks and that eco-efficiency depends not only on model design but also on infrastructure. Our GPT-4o case study illustrates the Jevons Paradox: As AI becomes cheaper and faster, total usage expands, amplifying environmental strain despite per-query efficiency gains. Without structural changes in LLM design, deployment, and usage, these hidden costs will continue to grow, offsetting many societal benefits. As more granular telemetry and facility-level data become available, this framework can extend beyond text generation to image and video models, which likely carry greater computational and environmental demands. Overall, it provides a standardized, scalable foundation for transparent, infrastructure-aware sustainability assessment and future regulation.</p>
+</section>
+<section id="sec21" class="sec">
+<h2 class="heading">Acknowledgments</h2>
+<p id="p-59">This work was supported by the Office of Naval Research Award number: N00014-23-1-2022 and URI RISE-UP. The authors thank the Office of Naval Research and URI RISE-UP for their contribution to the research.</p>
+</section>
+</div>
+<footer class="back">
+<section class="supplementary-material">
+<h3 class="heading">Supplemental Material</h3>
+<section class="other">
+<div id="supp_1" class="supplementary-material well well-small" data-jats-mimetype="other" data-jats-mime-subtype="pdf">
+<h3 class="heading">Jegham_Appendices</h3>
+<p>Appendices for &#8220;How Hungry is AI? Benchmarking Energy, Water, and Carbon Footprint of LLM Inference&#8221; by Nidhal Jegham et al.</p>
+<div><a class="btn article-supporting-download" href="Jegham_Appendices.pdf" download="Jegham_Appendices.pdf" data-rel="supplement" data-filename="Jegham_Appendices.pdf"><i class="icon-large icon-download-alt"> </i> Download</a></div>
+</div>
+</section>
+</section>
+</footer>
+</article>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://cacm.acm.org/research/how-hungry-is-ai-benchmarking-energy-water-and-carbon-footprint-of-llm-inference/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		      <dc:creator><![CDATA[Marwan Abdelatti]]></dc:creator>
+      <dc:creator><![CDATA[Chan Young Koh]]></dc:creator>
+      <dc:creator><![CDATA[Lassad Elmoubarki]]></dc:creator>
+      <dc:creator><![CDATA[Abdeltawab Hendawi]]></dc:creator>
+<post-id xmlns="com-wordpress:feed-additions:1">817644</post-id>	</item>
+		<item>
 		<title>Ethical Challenges Facing ACM’s Professional and Academic Publishing: A Plan Presented in Three Parts</title>
 		<link>https://cacm.acm.org/opinion/ethical-challenges-facing-acms-professional-and-academic-publishing-a-plan-presented-in-three-parts/</link>
 					<comments>https://cacm.acm.org/opinion/ethical-challenges-facing-acms-professional-and-academic-publishing-a-plan-presented-in-three-parts/#respond</comments>
